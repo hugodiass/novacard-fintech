@@ -1,0 +1,242 @@
+/* ============================================
+   NovaCard Fintech — style.css
+   Custom styles to complement Tailwind CSS
+   ============================================ */
+
+/* ---------- Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #111218;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Thin scrollbar for main content */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2B38;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile: hide sidebar off-screen by default */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.6);
+  }
+  /* On mobile, main content takes full width */
+  main {
+    width: 100%;
+  }
+}
+
+/* Desktop: always visible */
+@media (min-width: 768px) {
+  .sidebar {
+    position: relative;
+    transform: translateX(0) !important;
+  }
+}
+
+/* ---------- Navigation ---------- */
+.nav-item {
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: #22232F;
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(124, 58, 237, 0.1));
+  color: #ffffff;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+/* ---------- Stat Cards ---------- */
+.stat-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(124, 58, 237, 0.2);
+}
+
+/* ---------- Credit Card ---------- */
+.credit-card {
+  background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 40%, #9D5CFF 70%, #6D28D9 100%);
+  min-height: 190px;
+  position: relative;
+}
+
+.card-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.card-blob-1 {
+  width: 200px;
+  height: 200px;
+  background: rgba(167, 139, 250, 0.35);
+  top: -60px;
+  right: -40px;
+}
+
+.card-blob-2 {
+  width: 150px;
+  height: 150px;
+  background: rgba(91, 33, 182, 0.5);
+  bottom: -50px;
+  left: 20px;
+}
+
+/* ---------- Usage Bar ---------- */
+.usage-bar-track {
+  width: 100%;
+  height: 6px;
+  background: #2A2B38;
+}
+
+.usage-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7C3AED, #9D5CFF);
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.usage-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { left: -60%; }
+  100% { left: 150%; }
+}
+
+/* ---------- Category Bars ---------- */
+.category-bar-track {
+  width: 100%;
+  height: 5px;
+  background: #2A2B38;
+}
+
+.category-bar {
+  height: 100%;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Quick Action Buttons ---------- */
+.quick-action-btn {
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-action-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(124, 58, 237, 0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.quick-action-btn:hover::before {
+  opacity: 1;
+}
+
+.quick-action-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Transaction Rows ---------- */
+.transaction-row {
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+}
+
+/* ---------- Responsive Helpers ---------- */
+
+/* Stack grid to single column on very small screens */
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 12px;
+  }
+  .stat-card p.text-2xl {
+    font-size: 1.25rem;
+  }
+}
+
+/* Ensure category grid scrolls on small screens */
+@media (max-width: 640px) {
+  .credit-card {
+    min-height: 170px;
+  }
+  .credit-card .text-lg {
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card,
+.credit-card,
+.bg-surface-card {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stat-card:nth-child(2) { animation-delay: 0.10s; }
+.stat-card:nth-child(3) { animation-delay: 0.15s; }
+.stat-card:nth-child(4) { animation-delay: 0.20s; }
